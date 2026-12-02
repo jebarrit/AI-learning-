@@ -2,7 +2,7 @@
 
 ## Formål
 
-At undersøge, hvordan Teknologi kan anvendes til at organisere viden, løse komplekse opgaver og lære af verificerede erfaringer – med fokus på kvalitet, sikkerhed og menneskelig kontrol.
+At undersøge, hvordan teknologi kan anvendes til at organisere viden, løse komplekse opgaver og lære af verificerede erfaringer – med fokus på kvalitet, sikkerhed og menneskelig kontrol.
 
 ## Mit arbejde
 
@@ -37,6 +37,6 @@ At undersøge, hvordan Teknologi kan anvendes til at organisere viden, løse kom
 
 ## Status
 
-Igangværende selvstændigt lærings- og konceptudviklingsprojekt (2026–). Der er ikke tale om et færdigt system. Denne offentlige portfolio beskriver arbejdsmetoder, kompetencer, post-it noter osv.
+Igangværende selvstændigt dokumentations- og konceptarbejde (2026–). Denne offentlige portfolio beskriver arbejdsmetoder, tekniske eksperimenter og konceptudkast.
 
 Intern dokumentation og tekniske udviklingsdetaljer offentliggøres ikke.
