@@ -6,15 +6,15 @@
 | Version | 0.2 |
 | Status | Spilbar prototype |
 | Klassifikation | Offentlig |
-| Kildegrundlag | Projektejerens konceptoplæg og Folketingets Åbne Data |
-| Bidrag | Projektidé fra projektejeren, dokumentation udarbejdet med AI-assistance |
-| Dokumentationsmetode | [IP & Document Management v0.1](../../ip-and-document-management/README.md) |
+| Kildegrundlag | Folketingets Åbne Data |
+| Bidrag | Dokumentation udarbejdet med AI-assistance |
+| Dokumentationsmetode | [IP & Document Management v0.1](https://github.com/jebarrit/AI-learning-/blob/44b6c81a49b41abd6dd6fb3afb9b76d42dc3fc5f/ip-and-document-management/README.md) |
 
 ## Formål
 
 Folketing-spillet er et koncept for et politisk spil til voksne, hvor offentlige oplysninger om folketingsmedlemmer og partier danner grundlag for historiske sammenligninger og fiktive politiske scenarier.
 
-## Aftalt koncept
+## Koncept
 
 - **Politikermatch.** Spilleren tager stilling til politiske spørgsmål og ser, hvilke folketingsmedlemmer der ligger tættest på svarene ud fra deres registrerede stemmer.
 - **Blindmatch.** Spørgsmålene besvares, før politikernes navne og partier afsløres.
@@ -36,22 +36,13 @@ Folketing-spillet er et koncept for et politisk spil til voksne, hvor offentlige
 
 Forslagsteksterne i spillet er korte danske resuméer. Koalitionsspillet bruger registrerede stemmer som udgangspunkt, mens mandater og indrømmelser følger spillets regler.
 
-## Idéliste
+## Datagrænser
 
-- **Temarunder.** Vælg afstemninger om fx klima, sundhed, bolig eller uddannelse.
-- **Partimatch.** Sammenlign dine stemmer med partiernes og se, hvor medlemmerne stemte forskelligt.
-- **Gæt udfaldet.** Forudsig, om et forslag blev vedtaget, og se derefter de faktiske stemmetal.
-- **Partihistorik.** Vis, hvornår et medlem skiftede folketingsgruppe i den periode, spillet dækker.
-
-## Åbne spørgsmål
-
-Ambitionen er at dække folketingsmedlemmernes afstemninger fra den relevante grundlovsændring og frem. Startåret og den faktiske dækning skal afklares. Offentlige afstemninger, mandatperioder og historisk partitilhørsforhold er de første oplysninger, der skal undersøges. Udvalgsarbejde og fremsatte forslag er mulige supplementer.
-
-Før datadækningen udvides, skal det afklares, hvilke samlinger der har tilstrækkeligt dækkende individuelle stemmeregistreringer.
+Historiske sammenligninger afhænger af datadækning, mandatperioder og partitilhørsforhold på afstemningstidspunktet. Prototypens beskrevne datasæt dækker udvalgte afstemninger fra folketingssamlingen 2024–25; en længere historisk dækning er ikke dokumenteret her.
 
 ## Ændringshistorik
 
 | Version | Dato | Ændring |
 | --- | --- | --- |
-| 0.1 | 2026-11-25 | Første offentlige projektbeskrivelse med aftalt koncept og åbne spørgsmål. |
-| 0.2 | 2026-11-25 | Tilføjede den danske prototype, datakilder, matchmetode og idéliste. |
+| 0.1 | 2026-11-25 | Første offentlige projektbeskrivelse med koncept og åbne spørgsmål. |
+| 0.2 | 2026-11-25 | Beskriver den danske prototype, datakilder og matchmetode. |
