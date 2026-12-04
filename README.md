@@ -19,7 +19,7 @@ At undersøge, hvordan teknologi kan anvendes til at løse problemer, udnytte ek
 
 ## Tekniske designs
 
-- [OnePlus 3T – ARM-databehandler](designs/oneplus-3t-arm-compute.md) – design, offentlige kilder og acceptkriterier for native Linux; dokumentets status er 28. november 2026, ikke aktuel driftsverifikation.
+- [OnePlus 3T – tekniske forudsætninger for native Linux](designs/oneplus-3t-arm-compute.md) – hardwareobservationer, offentlige kernelkilder og tekniske kontrolpunkter; dateret undersøgelse, ikke aktuel driftsverifikation.
 
 ## Koncepter
 
