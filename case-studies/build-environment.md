@@ -63,7 +63,7 @@ En minimal buildprøve med fastlåste input og uafhængig kontrol af outputarkit
 
 ## Relaterede offentlige arbejdsområder
 
-- [OnePlus 3T – ARM-databehandler](../designs/oneplus-3t-arm-compute.md): eksempel på et mål for ARM64-builds.
+- [OnePlus 3T – tekniske forudsætninger for native Linux](../designs/oneplus-3t-arm-compute.md): eksempel på et mål for ARM64-builds.
 - [OnePlus 6 – Mobian](oneplus-6-mobian.md): eksempel på forskellen mellem installation, opstart og verificeret hardwarefunktion.
 - [IP & Document Management](../methods/ip-and-document-management.md): metode for kildeidentifikation, versionsstyring, bevaring og dokumentation.
 
