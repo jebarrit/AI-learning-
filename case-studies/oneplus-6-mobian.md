@@ -21,7 +21,7 @@ Resultaterne ovenfor er daterede laboratorieobservationer. At Linux tidligere er
 
 Ved videre afprøvning bør fjernadministration, genstart, vedvarende filintegritet og individuelle hardwarefunktioner vurderes særskilt. Ved forbindelsestab bør faktisk enhedstilstand afklares før nye installationsforsøg. Det tidligere Android-forsøg er et separat historisk referencepunkt, ikke en beskrivelse af Mobians nuværende drift.
 
-Se også [buildmiljøet](build-environment.md) og det selvstændige [OnePlus 3T-design](../designs/oneplus-3t-arm-compute.md). Ingen nye hardwaretest eller ændringer er foretaget som led i denne dokumentationsrevision.
+Se også [buildmiljøet](build-environment.md) og den tekniske [OnePlus 3T-reference](../designs/oneplus-3t-arm-compute.md). Ingen nye hardwaretest eller ændringer er foretaget som led i denne dokumentationsrevision.
 
 | Version | Dato | Ændring |
 | --- | --- | --- |
