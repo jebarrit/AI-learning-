@@ -3,11 +3,11 @@
 | Dokument | Oplysning |
 | --- | --- |
 | Dokument-ID | TF-KILDER-001 |
-| Version | 0.1 |
+| Version | 0.1.1 |
 | Status | Gældende for de beskrevne beregninger |
 | Klassifikation | Offentlig |
 | Formål | Kildehenvisninger og beregningsgrundlag for pension og livsforsikring |
-| Bidrag | Projektkrav fra projektejeren, dokumentation udarbejdet med AI-assistance |
+| Bidrag | Dokumentation udarbejdet med AI-assistance |
 | Dokumentationsmetode | [IP & Document Management v0.1](https://github.com/jebarrit/AI-learning-/blob/44b6c81a49b41abd6dd6fb3afb9b76d42dc3fc5f/ip-and-document-management/README.md) |
 
 ## Kilder
@@ -31,3 +31,4 @@
 | Version | Dato | Ændring |
 | --- | --- | --- |
 | 0.1 | 2026-11-25 | Første offentlige kildeoversigt for arbejdsmarkedspension, privatpension og livsforsikring. |
+| 0.1.1 | 2026-12-04 | Redaktionel præcisering af dokumentmetadata. |
