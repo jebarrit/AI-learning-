@@ -3,18 +3,17 @@
 | Dokument | Oplysning |
 | --- | --- |
 | Dokument-ID | FT-PROJEKT-001 |
-| Version | 0.1 |
+| Version | 0.1.1 |
 | Status | Koncept |
 | Klassifikation | Offentlig |
-| Kildegrundlag | Projektejerens konceptoplæg |
-| Bidrag | Projektidé fra projektejeren, dokumentation udarbejdet med AI-assistance |
+| Bidrag | Dokumentation udarbejdet med AI-assistance |
 | Dokumentationsmetode | [IP & Document Management v0.1](https://github.com/jebarrit/AI-learning-/blob/44b6c81a49b41abd6dd6fb3afb9b76d42dc3fc5f/ip-and-document-management/README.md) |
 
 ## Formål
 
 Folketing-spillet er et koncept for et politisk spil til voksne, hvor offentlige oplysninger om folketingsmedlemmer og partier danner grundlag for historiske sammenligninger og fiktive politiske scenarier.
 
-## Aftalt koncept
+## Koncept
 
 - **Politikermatch.** Spilleren tager stilling til politiske spørgsmål og ser, hvilke folketingsmedlemmer der ligger tættest på svarene ud fra deres registrerede stemmer.
 - **Blindmatch.** Spørgsmålene besvares, før politikernes navne og partier afsløres.
@@ -23,12 +22,13 @@ Folketing-spillet er et koncept for et politisk spil til voksne, hvor offentlige
 
 ## Datagrundlag og åbne spørgsmål
 
-Ambitionen er at dække folketingsmedlemmernes afstemninger fra den relevante grundlovsændring og frem. Startåret og den faktiske dækning skal afklares. Offentlige afstemninger, mandatperioder og historisk partitilhørsforhold er de første oplysninger, der skal undersøges. Udvalgsarbejde og fremsatte forslag er mulige supplementer.
+Historiske sammenligninger afhænger af datadækning, mandatperioder og partitilhørsforhold på afstemningstidspunktet. Den historiske dækning er ikke dokumenteret her.
 
-Før en prototype skal kilder, dækningsperioder og brugsvilkår registreres. En matchmodel skal kunne vise, hvilke afstemninger der ligger bag resultatet, og håndtere fravær, stemmeundladelse og manglende registrering hver for sig. Spillets simulerede valg og egenskaber skal fremgå som sådanne.
+En efterprøvelig matchmodel skelner mellem fravær, stemmeundladelse og manglende registrering. Simulerede valg og egenskaber er ikke faktiske parlamentariske resultater.
 
 ## Ændringshistorik
 
 | Version | Dato | Ændring |
 | --- | --- | --- |
-| 0.1 | 2026-11-25 | Første offentlige projektbeskrivelse med aftalt koncept og åbne spørgsmål. |
+| 0.1 | 2026-11-25 | Første offentlige projektbeskrivelse med koncept og åbne spørgsmål. |
+| 0.1.1 | 2026-12-04 | Redaktionel præcisering af koncept og datagrænser. |
