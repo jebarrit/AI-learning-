@@ -26,10 +26,8 @@ At undersøge, hvordan teknologi kan anvendes til at løse problemer, udnytte ek
 - [Folketing-spillet](concepts/folketing-spillet/README.md) – koncept og åbne spørgsmål om anvendelse af offentlige folketingsdata.
 - [Tommelfinger Finans](concepts/tommelfinger-finans/README.md) – dokumenteret kilde- og beregningsgrundlag for pension og livsforsikring; ikke en kvalificeret softwareleverance.
 
-## Principper
-
-Materiale offentliggøres med henblik på at skabe selvstændig faglig værdi for andre. Fortrolig information, faglige hemmeligheder og potentielt beskyttelsesværdig knowhow offentliggøres ikke.
+## Om dokumentationen
 
 Der skelnes mellem forslag, observationer, gennemførte forsøg og verificerede resultater. Negative resultater og kendte begrænsninger bevares. Dokumenternes daterede status er ikke et løfte om aktuel drift.
 
-Faglige spørgsmål, kritik, erfaringer og forbedringsforslag er velkomne. Se [principper for bidrag og offentliggørelse](CONTRIBUTING.md).
+Faglige spørgsmål, kritik, erfaringer og forbedringsforslag er velkomne.
