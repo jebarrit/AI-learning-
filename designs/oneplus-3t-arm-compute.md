@@ -1,29 +1,17 @@
-# OnePlus 3T – ARM-databehandler med fjernadministration
+# OnePlus 3T – tekniske forudsætninger for native Linux
 
 **Version:** 0.5.1 · redaktionel revision 4. december 2026 · designstatus pr. 28. november 2026  
-**Status:** Forberedelse og kildeverifikation. Linux er endnu ikke installeret.
+**Status:** Dateret hardware- og kildeundersøgelse; native Linux-opstart var ikke dokumenteret.
 
 ## 1. Formål og afgrænsning
 
-Dette er et selvstændigt teknisk projekt, ikke en fortsættelse, erstatning eller gentagelse af OnePlus 6-forsøgene. Formålet er at etablere en kapabilitet, som de eksisterende OnePlus 6-installationer ikke leverer: en dedikeret, selvstændigt fungerende, fuldt fjernadministrerbar Linux-databehandler til vedvarende drift på tværs af netværk. Enheden betragtes ud fra sine hardwareattributter, ressourcer og kapabiliteter, ikke dens oprindelige produktformål.
+Denne tekniske reference sammenfatter hardwareobservationer og kildeundersøgelser for OnePlus 3T. Den kan bruges som udgangspunkt for vurdering af native Linux på ældre ARM64-hardware.
 
 Native Linux adskiller sig fra et Linux-miljø oven på Android ved at starte med egen kernel, initramfs, rootfs og init-system. Nødvendig bootkode, hardwarefirmware og kalibreringsdata er ikke det samme som Android som operativsystem. En headless ARM64-enhed kan eksempelvis anvendes til afgrænsede beregninger eller lokale tjenester, hvis opstart, netværk, administration og driftsstabilitet er kvalificeret.
 
-## 2. Selvstændigt projekt og teknisk afgrænsning mod OnePlus 6
+## 2. Afgrænsning mod andre enheder
 
-Sammenligningen nedenfor afgrænser formål, design og leverancer. Den beskriver forskelle mellem de dokumenterede installationer og det nye kapabilitetsmål, ikke en generel rangordning af hardware. Det er ikke påvist, at OnePlus 6-hardware principielt er ude af stand til at levere samme funktion efter en anden installation. Den specifikke tekniske begrænsning, der gør en sådan løsning uegnet på OnePlus 6, er endnu ikke dokumenteret.
-
-| Dimension | OnePlus 6: Android-forsøg | OnePlus 6: Mobian-forsøg | OnePlus 3T: dette design |
-|---|---|---|---|
-| Formål | Trådløs administration og afgrænset databehandling under Android | Native Linux og undersøgelse af hardwarefunktioner | Dedikeret, vedvarende og fuldt fjernadministrerbar Linux-databehandling på tværs af netværk |
-| Grundsystem | Android 11, Termux, valgfri Magisk-root | Mobian, Debian 13.1, native Linux | Android erstattes af minimal postmarketOS, foreslået |
-| Kernel | Androids eksisterende kernel | 6.12-sdm845 | Enhedsspecifik MSM8996-kernel, 6.12-serien |
-| Brugerflade | Android | Phosh | Headless; ingen permanent grafisk brugerflade |
-| Administration | SSH som almindelig appbruger, separat root | Linux-opstart og hardwaretest dokumenteret; fjernadministration ikke kvalificeret i den offentlige status | SSH med fuld sudo-adgang for en autoriseret administrator, også over separate netværk |
-| Driftskrav | Kortvarige forsøg over lokal Wi-Fi | Opstart uden USB og filintegritet efter genstart | Selvstændig opstart, automatisk netværksgenopkobling og vedvarende drift |
-| Status | Afprøvet; langtidsstabilitet åben | Afprøvet; flere hardwarefunktioner fortsat åbne | Design og build-forberedelse; ingen Linux-opstart endnu |
-
-De separate referenceforsøg er dokumenteret i [Android-forsøget](../technical-guides/oneplus-6-android.md) og [Mobian-status](../case-studies/oneplus-6-mobian.md). Deres images, bootprocedurer og SoC-specifikke kernelkonfigurationer må ikke genbruges direkte på OnePlus 3T.
+OnePlus 6 anvender en anden SoC end OnePlus 3T. Erfaringer fra [Android-forsøget](../technical-guides/oneplus-6-android.md) og [Mobian-forsøget](../case-studies/oneplus-6-mobian.md) giver sammenligningsgrundlag, men deres images, bootprocedurer og SoC-specifikke kernelkonfigurationer kan ikke genbruges direkte. De forskellige forsøgsresultater dokumenterer ikke en generel rangordning af de to enheder.
 
 ## 3. Verificeret hardwaregrundlag
 
@@ -41,22 +29,9 @@ De separate referenceforsøg er dokumenteret i [Android-forsøget](../technical-
 
 Observationerne er fra en konkret enhed, ikke et fuldstændigt hardwarebenchmark. Panelvariant og UFS-sektorgeometri er endnu ikke verificeret. Wi-Fi-interfacets tilstedeværelse er ikke bevis for fungerende Linux-Wi-Fi.
 
-## 4. Foreslået teknisk design
+## 4. Tekniske referencer
 
-| Lag | Designvalg |
-|---|---|
-| Distribution | postmarketOS v26.06, AArch64, enhedsprofil `oneplus-oneplus3t` |
-| Boot | Nødvendig hardwarebootkode bevares; Linux starter direkte via enhedsspecifik bootintegration; lk2nd som kandidat |
-| Kernel | 6.12.95 som reproduktionsgrundlag, senere vedligeholdt 6.12 LTS-revision til drift |
-| Rootfs | Minimal Linux-installation, ext4 som kandidat |
-| Init | systemd, hvis valgt image og enhedspakker er kompatible |
-| Netværk | Automatisk Wi-Fi og sekundær USB-adgang ved klargøring |
-| Fjernadministration | OpenSSH, nøglebaseret autentificering, fuld sudo for autoriseret administrator |
-| Adgang på tværs af netværk | Krypteret VPN; konkret løsning ikke valgt |
-| Tjenester | Modulære; Git/Forgejo med SQLite er en mulig første belastning |
-| Drift | Begrænset logvækst, temperatur- og batteriovervågning, kontrolleret genstart |
-
-Direkte offentlig eksponering af SSH og servertjenester indgår ikke i designet. Netværksadgang og administrative privilegier adskilles fra almindelige opgaver. Der offentliggøres ikke driftskonfigurationer, adgangsnøgler eller faktiske netværksadresser.
+[postmarketOS' enhedsside](https://wiki.postmarketos.org/wiki/OnePlus_3T_%28oneplus-oneplus3t%29) og de nedenfor angivne kernelkilder beskriver mulige udgangspunkter for native Linux. En enhedsprofil, en bootloader, en kernel og et rootfs udgør forskellige afhængigheder; kompatibilitet og faktisk opstart kan ikke sluttes af kildefund alene.
 
 ## 5. Kildespor og build-status
 
@@ -71,29 +46,19 @@ Den offentlige referenceimplementering [oneplus3t-pmos-server](https://github.co
 
 Kernelens Makefile ved begge fork-revisioner angiver version 6.12.95. Det dokumenterer kildens versionsangivelse, ikke en reproduceret binær eller en vellykket opstart.
 
-Ved gennemgang af referenceprojektets [APKBUILD](https://github.com/arttttt/oneplus3t-pmos-server/blob/c759f298dc57ab20abeab7ff65a75efb820f7697/build/aports/linux-op3t/APKBUILD) blev der fundet en uoverensstemmelse mellem pakkeversion (7.2-rc1), kildecommit (6.12.95) og filnavnet i checksum-manifestet. Buildopskriften anvendes derfor ikke uændret. Kernelkonfiguration, patches, moduler, DTB, initramfs og kontrolsummer skal være indbyrdes konsistente før build og installation. Referenceprojektet rapporterer desuden opstartsproblemer med 6.19.5; dette er ikke reproduceret i forsøget.
+Ved gennemgang af referenceprojektets [APKBUILD](https://github.com/arttttt/oneplus3t-pmos-server/blob/c759f298dc57ab20abeab7ff65a75efb820f7697/build/aports/linux-op3t/APKBUILD) blev der fundet en uoverensstemmelse mellem pakkeversion (7.2-rc1), kildecommit (6.12.95) og filnavnet i checksum-manifestet. Uoverensstemmelsen er en grund til at kontrollere buildopskriften før brug. Kernelkonfiguration, patches, moduler, DTB, initramfs og kontrolsummer skal være indbyrdes konsistente før build og installation. Referenceprojektet rapporterer desuden opstartsproblemer med 6.19.5; dette er ikke reproduceret i forsøget.
 
-## 6. Tekniske evalueringspunkter
+## 6. Generelle tekniske kontrolpunkter
 
-- Første native Linux-opstart og verificeret USB-administration; kontrollér kernel, PID 1, monteret rootfs og procesliste for at påvise selvstændig Linux-drift uden Android-runtime.
-- Verificér at Android/OxygenOS ikke er et aktivt eller nødvendigt driftssystem. Eventuelle resterende Android-systempartitioner identificeres særskilt; fysisk sletning må ikke forveksles med fjernelse af Androids driftsafhængighed. Slet ikke firmware- eller kalibreringspartitioner uden verificeret teknisk grundlag.
-- Stabil Wi-Fi, SSH og fuld administrativ adgang med kontrolleret autentificering.
-- Fjernadgang via et andet netværk, herunder automatisk genopkobling efter netværksudfald, uden afhængighed af en permanent tilsluttet klargøringsvært.
-- Demonstration af den særskilte kapabilitet med en konkret arbejdsbelastning og dokumenteret sammenligning med de eksisterende OnePlus 6-installationer; eventuelle hardwarebegrænsninger skal påvises særskilt.
-- Bevaring af syntetiske testdata og automatisk tjenestestart efter genstart.
-- Kontrolleret temperatur, batterihåndtering og lagerintegritet under længerevarende drift.
-- Afgrænset databehandlingsopgave med uafhængig resultatverifikation.
-- Afprøvet tilbageførsels- og gendannelsesvej før anvendelse af værdifulde data.
+Ved afprøvning af native Linux på en telefon kan kernel, PID 1, monteret rootfs og procesliste bruges til at skelne selvstændig Linux-drift fra et miljø oven på Android. En fungerende boot, USB-forbindelse, Wi-Fi, SSH og en vedvarende tjeneste er forskellige funktioner og bør ikke forveksles. Temperatur, batteri, lagerintegritet og gendannelse er særskilte driftsforhold. En vellykket fjernforbindelse er ikke dokumentation for permanent drift.
 
-En vellykket fjernforbindelse er ikke i sig selv dokumentation for permanent drift eller fjernadgang ved et kernel- eller hardwarestop. Oplåsning og installation kan slette data eller forhindre opstart; dette er ikke en installationsvejledning.
+Oplåsning og installation kan slette data eller forhindre opstart. Firmware- og kalibreringspartitioner må ikke slettes uden sikkert teknisk grundlag. Dette er ikke en installationsvejledning.
 
 ## 7. Dateret status
 
 | Arbejdsområde | Status 27. november 2026 |
 |---|---|
 | Hardwareidentifikation og ADB | Verificeret |
-| Formål og målarkitektur | Særskilt projekt; foreløbigt kapabilitetsmål og design fastlagt |
-| Specifik teknisk begrænsning på OnePlus 6 | Ikke dokumenteret; må ikke antages |
 | Offentlige kildecommits | Identificeret |
 | Konsistent kernel-buildopskrift | Åben |
 | Panelvariant og lagergeometri | Åben |
@@ -113,7 +78,7 @@ Den officielle OnePlus-kernelgren [oneplus/QC8996_P_9.0](https://github.com/OneP
 
 | Område | Rapporteret native Linux-status / undersøgelsesvej |
 |---|---|
-| USB-netværk, opladning, Wi-Fi, Bluetooth, touch, NFC, USB OTG | Dokumenteret fungerende på postmarketOS' enhedsside; skal reproduceres på denne installation |
+| USB-netværk, opladning, Wi-Fi, Bluetooth, touch, NFC, USB OTG | Dokumenteret fungerende på postmarketOS' enhedsside; ikke reproduceret i det beskrevne forsøg |
 | Skærm, 3D, lyd | Delvist understøttet ifølge enhedssiden; undersøg DRM/MSM, Mesa Freedreno, ALSA/ASoC og originale firmwaredata |
 | GPU-compute | Adreno 530-firmware findes; verificér native compute-API og faktisk beregning. Mesa Turnip understøtter ikke A5xx ifølge driverdokumentationen |
 | Kamera | Qualcomm CAMSS understøtter SoC-familien; begge sensorspecifikke drivere, ISP, strømsekvenser og billedpipeline er åbne |
@@ -121,7 +86,7 @@ Den officielle OnePlus-kernelgren [oneplus/QC8996_P_9.0](https://github.com/OneP
 | DSP, GNSS, modem, videoaccelerator | Mainline device tree navngiver flere enhedsspecifikke Qualcomm-firmwarefiler; funktion og native userspace skal verificeres særskilt |
 | Fingeraftryk, vibration og øvrige perifere funktioner | Uafklaret |
 
-Inventar og afhængigheder, native opstart og individuelle funktionstest er forskellige evidensniveauer. Skeln mellem fundet fil, tilgængelig driver, initialiseret hardware og verificeret funktion. Bevar nødvendige firmware- og kalibreringspartitioner; licenser og distributionsrettigheder skal kontrolleres før eventuel redistribution af proprietære komponenter. Ingen binære firmwarefiler offentliggøres. Ingen hardwarefunktion er endnu verificeret under den planlagte Linux-installation.
+Inventar og afhængigheder, native opstart og individuelle funktionstest er forskellige evidensniveauer. Skeln mellem fundet fil, tilgængelig driver, initialiseret hardware og verificeret funktion. Bevar nødvendige firmware- og kalibreringspartitioner; licenser og distributionsrettigheder skal kontrolleres før eventuel redistribution af proprietære komponenter. Ingen binære firmwarefiler offentliggøres. Ingen hardwarefunktion er endnu verificeret under native Linux i det beskrevne forsøg.
 
 Supplerende kilder: [OnePlus OSS](https://github.com/OnePlusOSS/android_kernel_oneplus_msm8996), [mainline device tree](https://linux.googlesource.com/linux/kernel/git/tip/tip/+/refs/heads/perf/urgent/arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dts), [CAMSS](https://docs.kernel.org/6.1/admin-guide/media/qcom_camss.html), [Mesa Freedreno](https://docs.mesa3d.org/drivers/freedreno.html), [Qualcomm Sensor Manager patchserie](https://lists.openwall.net/netdev/2025/07/10/97), [libhybris](https://github.com/libhybris/libhybris/blob/master/README.md) (sammenligningsgrundlag, ikke designvalg).
 
@@ -129,7 +94,7 @@ Supplerende kilder: [OnePlus OSS](https://github.com/OnePlusOSS/android_kernel_o
 
 Et særskilt Linux-baseret buildmiljø er nu installeret, og grundlæggende autentificeret fjernadministration er verificeret. Værktøjskæden var endnu ikke kvalificeret til denne enhed.
 
-Den tidligere kildereviewede uoverensstemmelse i buildopskriften skal fortsat håndteres, før et installationsimage kan fremstilles. Der er ikke dokumenteret et færdigt image eller native Linux-opstart på OnePlus 3T i denne opdatering. Hardwarefirmware og kalibreringsdata skal beskyttes under det videre arbejde; kildeidentifikation og buildstatus er ikke bevis for hardwarefunktion.
+Den tidligere kildereviewede uoverensstemmelse i buildopskriften var ikke afklaret ved denne milepæl. Der er ikke dokumenteret et færdigt image eller native Linux-opstart på OnePlus 3T i denne opdatering. Kildeidentifikation og buildstatus er ikke bevis for hardwarefunktion.
 
 Se [Buildmiljø – reproducerbar softwareudvikling](../case-studies/build-environment.md) for den generelle fremgangsmåde.
 
@@ -139,7 +104,6 @@ Se [Buildmiljø – reproducerbar softwareudvikling](../case-studies/build-envir
 - [postmarketOS v26.06](https://postmarketos.org/blog/2026/06/21/v26.06-release/)
 - [Offentlig OnePlus 3T-serverreference](https://github.com/arttttt/oneplus3t-pmos-server)
 - [Kernel.org](https://www.kernel.org/)
-- [Forgejo – installationsdokumentation](https://forgejo.org/docs/latest/admin/installation/binary/)
 - [IP & Document Management](../methods/ip-and-document-management.md)
 
 ### Ændringshistorik
@@ -147,8 +111,8 @@ Se [Buildmiljø – reproducerbar softwareudvikling](../case-studies/build-envir
 | Version | Dato | Ændring |
 |---|---|---|
 | 0.1 | 2026-11-27 | Formål, sammenligning med tidligere forsøg, verificeret hardware, teknisk design og buildstatus. |
-| 0.2 | 2026-11-27 | Præciseret selvstændigt projekt, særskilt kapabilitetsmål og forskel mellem dokumenteret installationsbegrænsning og uprøvet hardwarebegrænsning. |
-| 0.3 | 2026-11-27 | Native Linux som erstatning for Android; ingen Android-baseret driftsplatform. Tilføjet eksplicit accepttest og afgrænsning mod nødvendig hardwarefirmware. |
-| 0.4 | 2026-11-27 | Direkte hardware-/firmwareinventar, original kernelkilde og undersøgelsesplan for maksimal native hardwareunderstøttelse. |
+| 0.2 | 2026-11-27 | Præcisering af tekniske begrænsninger og evidens. |
+| 0.3 | 2026-11-27 | Afgrænsning af native Linux og nødvendig hardwarefirmware. |
+| 0.4 | 2026-11-27 | Hardware-/firmwareinventar og originale kernelkilder. |
 | 0.5 | 2026-11-28 | Tilføjet buildmiljøets etableringsmilepæl og afgrænsning mod faktisk ARM64-build og installation. |
 | 0.5.1 | 2026-12-04 | Redaktionel præcisering af teknisk design og dateret status. Ingen ny test. |
