@@ -3,7 +3,7 @@
 | Dokument | Oplysning |
 | --- | --- |
 | Dokument-ID | BUILD-MILJO-001 |
-| Version | 0.1 |
+| Version | 0.1.1 |
 | Dato | 2026-11-28 |
 | Status | Etablering og kvalifikation |
 | Klassifikation | Offentlig |
@@ -57,9 +57,9 @@ Krydscompilering gør det muligt at bygge software til ARM64 fra en anden værts
 
 En kontrolsum kan identificere filindhold, men kan ikke alene bevise ophav, funktion eller sikkerhed. En virtuel maskine er heller ikke i sig selv dokumentation for en kvalificeret sikkerhedsgrænse.
 
-## Næste tekniske mål
+## Kvalifikationsgrænse
 
-En minimal buildprøve med fastlåste input og uafhængig kontrol af outputarkitektur og integritet. Efter denne prøve kan en enhedsspecifik buildopskrift undersøges uden at forveksle kompilering med faktisk Linux-opstart.
+En minimal buildprøve med fastlåste input og uafhængig kontrol af outputarkitektur og integritet var ikke dokumenteret ved denne milepæl. Kompilering er ikke bevis for faktisk Linux-opstart.
 
 ## Relaterede offentlige arbejdsområder
 
@@ -74,3 +74,4 @@ Dette er en offentlig metode- og statusbeskrivelse, ikke en installationsvejledn
 | Version | Dato | Ændring |
 | --- | --- | --- |
 | 0.1 | 2026-11-28 | Første beskrivelse af buildmiljø, dokumenteret etableringsstatus og kvalifikationsmetode. |
+| 0.1.1 | 2026-12-04 | Redaktionel præcisering af kvalifikationsgrænsen. Ingen ny test. |
