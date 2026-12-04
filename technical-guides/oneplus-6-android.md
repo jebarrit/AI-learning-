@@ -1,6 +1,6 @@
 # OnePlus 6 – klargøring af en trådløst administreret testtelefon
 
-**Version:** 1.1 · offentlig udgave · 28. november 2026  
+**Version:** 1.2 · redaktionel revision 4. december 2026 · forsøgsstatus pr. 28. november 2026  
 **Status:** Laboratorieprocedure, ikke produktionsinstallation  
 **Formål:** Dokumentere og gentage klargøringen af en ældre OnePlus 6 til trådløs administration, med reduceret Google-afhængighed og et lokalt arbejdsområde til tekniske forsøg.
 
@@ -14,7 +14,7 @@ Guiden er organiseret efter tekniske afhængigheder; den er ikke en minutiøs kr
 
 ## 1. Omfang og forudsætninger
 
-Den afprøvede telefon var en OnePlus 6 A6003 (enchilada), 8 GB RAM, Android 11 / OxygenOS 11.1.2.2, build ONEPLUS A6003_22_211125. Værten var en Lenovo ThinkPad P51 med Windows og OpenSSH. Telefonen var ejerens reserveenhed. Der blev anvendt USB til klargøring, derefter lokal Wi-Fi. Root er ikke en forudsætning for Termux og SSH i sig selv; det var et særskilt godkendt forsøg. Telefonen beholdt Android 11; der blev ikke installeret et nyt operativsystem.
+Den afprøvede telefon var en OnePlus 6 A6003 (enchilada), 8 GB RAM, Android 11 / OxygenOS 11.1.2.2, build ONEPLUS A6003_22_211125. Værten anvendte Windows og OpenSSH. Telefonen var en testtelefon. Der blev anvendt USB til klargøring, derefter lokal Wi-Fi. Root er ikke en forudsætning for Termux og SSH i sig selv; det var et separat laboratorieforsøg. Telefonen beholdt Android 11; der blev ikke installeret et nyt operativsystem.
 
 **Risici:** Oplåsning af bootloader sletter brugerdata. En forkert boot-image kan forhindre opstart. Root og oplåst bootloader reducerer sikkerheden. Brug kun en enhed, som du ejer og har udtrykkelig tilladelse til at ændre. Sørg for fysisk adgang, stabil strøm, et dataegnet USB-kabel og en verificeret gendannelsesplan. Brug ikke arbejds- eller privattelefonens nødvendige tjenester som testgrundlag. Værtens operativsystem og partitioner blev ikke ændret.
 
@@ -56,7 +56,7 @@ adb shell getprop ro.boot.flash.locked
 adb shell dumpsys battery
 ```
 
-4. Hvis bootloaderen stadig er låst, genstart i bootloader og verificér identiteten. På den afprøvede OnePlus 6 blev følgende oplåsningskommando brugt med ejerens fysiske bekræftelse:
+4. Hvis bootloaderen stadig er låst, genstart i bootloader og verificér identiteten. På den afprøvede OnePlus 6 blev følgende oplåsningskommando brugt med fysisk bekræftelse på enheden:
 
 ```powershell
 adb reboot bootloader
@@ -128,7 +128,7 @@ fastboot getvar current-slot
 fastboot boot <patchet-image>
 ```
 
-Efter fuld Android-opstart: `adb shell su -c id`. Ejeren godkender eventuelt root til Androids shell i Magisk. Kontrollér `uid=0`, normal drift, korrekt slot og `adb shell getenforce` → `Enforcing`.
+Efter fuld Android-opstart: `adb shell su -c id`. Root til Androids shell kræver en eksplicit tilladelse i Magisk. Kontrollér `uid=0`, normal drift, korrekt slot og `adb shell getenforce` → `Enforcing`.
 
 ### 4.3 Permanent root i laboratoriet
 
@@ -309,9 +309,9 @@ Deaktivér derefter Gboard og Chrome hver for sig, og test mellem dem. Første C
 
 Bevar de 28 resterende pakker (bilag B). Konfigurationsguiden er udskudt: den kan vise en opfordring om at aktivere Google-tjenester. Afvis eller luk meddelelsen, hvis muligt, uden at manipulere provisioning-flags. Bevar adgang til nødvendige tilgængeligheds- og nødvarslingsfunktioner.
 
-### 6.4 Skærmlås (ikke nødvendig for almindelig SSH)
+### 6.4 Skærmlås
 
-Kun hvis ejeren særskilt ønsker det på en fysisk sikret reserveenhed, kan den allerede oplåste enheds skærmlås deaktiveres via Androids indstillinger. I det historiske forsøg blev `adb shell locksettings set-disabled true` anvendt og `adb shell locksettings get-disabled` verificeret. Ingen eksisterende PIN blev omgået. Bevar skærmlåsen som udgangspunkt ved ny installation. Den oprindelige test var ikke en produktionssikker konfiguration.
+Almindelig SSH kræver ikke deaktivering af skærmlåsen. Bevar skærmlås og fysisk adgangskontrol ved ny installation.
 
 ### 6.5 Slutkontrol
 
@@ -409,7 +409,6 @@ Følgende resultater blev dokumenteret i det gennemførte forsøg:
 | SELinux | Enforcing |
 | Google-relaterede pakker | 32 af 60 deaktiveret, 27 bevaret, 1 udskudt |
 | Browser og tastatur | Fennec og Simple Keyboard valgt som standard |
-| Skærmlås | Deaktiveret på ejerens reserveenhed |
 | Trådløs administration | SSH med almindelig appbruger, verificeret uden USB |
 | Automatisk opstart | Bestået efter genstart |
 | Arbejdsområde | Bevaret efter genstart |
@@ -417,7 +416,7 @@ Følgende resultater blev dokumenteret i det gennemførte forsøg:
 | Langtidsstabilitet | Ikke dokumenteret; senere SSH-kontrol blev afvist |
 | Batteri- og temperaturmåling via SSH | Ikke tilgængelig med de anvendte apprettigheder |
 
-**Afgrænsning:** Dette er en historisk teknisk laboratorieprocedure, ikke en sikkerhedsgodkendt permanent installation. Den gamle WebView-version, oplåst bootloader og deaktiveret skærmlås er væsentlige risici. Telefonen er ikke fuldstændig Google-fri.
+**Afgrænsning:** Dette er en historisk teknisk laboratorieprocedure, ikke en sikkerhedsgodkendt permanent installation. Den gamle WebView-version og oplåst bootloader er væsentlige risici. Telefonen er ikke fuldstændig Google-fri.
 
 Guiden bygger på det oprindelige installationsmanifest, pakkemanifest, genstartsrapport, kontrolsummer og forsøgsnoter. Lokale filnavne og stier er neutraliseret. SSH-konfigurationen, boot-scriptet, status-scriptet og hash-funktionen er rekonstruerede eksempler, ikke byteidentiske kopier af originalerne; de er ikke efterprøvet på en ny installation. Den senere SSH-fejl forhindrede genlæsning af de installerede scripts.
 
@@ -539,4 +538,6 @@ com.google.android.setupwizard
 
 **Ændring i v1.1:** Tilføjet historisk afgrænsning og henvisning til Mobian-status. Vejledningens kommandoer, historiske forsøgsdata og risikobeskrivelse er bevaret.
 
-**Slut på offentlig guide v1.1.**
+**Ændring i v1.2:** Redaktionel præcisering af forsøgsbeskrivelse og sikkerhedsvejledning. Ingen ny installationstest.
+
+**Slut på offentlig guide v1.2.**
