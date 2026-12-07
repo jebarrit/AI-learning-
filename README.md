@@ -1,32 +1,33 @@
-# AI Learning – projekt
+# AI Learning – teknologi, metoder og praktiske erfaringer
 
 ## Formål
 
-At undersøge, hvordan Teknologi kan anvendes til at organisere viden, løse komplekse opgaver og lære af verificerede erfaringer – med fokus på kvalitet, sikkerhed og menneskelig kontrol.
-
-## Mit arbejde
-
-- Undersøgelse og kritisk vurdering af teknologier og tekniske løsninger.
-- Strukturering af AI-understøttede forsknings- og udviklingsopgaver.
-- Fastlæggelse af krav, sikkerhedsgrænser og godkendelsesprocesser.
-- Kildeverifikation, faglig gennemgang og løbende forbedring.
-- Dokumentation, versionsstyring og opgavestyring med GitHub og Trello.
-
-
-## Praktisk dokumentation
-
-- [OnePlus 6 – klargøring af en trådløst administreret testtelefon](docs/oneplus-6-lab-setup.md) – genbrug af hardware, systemadministration, sikkerhedskopiering, trådløs adgang, softwareoprydning og dokumenterede funktionstest.
+At undersøge, hvordan teknologi kan anvendes til at løse problemer, udnytte eksisterende ressourcer og udvikle anvendelig viden. Her samles udvalgte arbejdsmetoder, tekniske vejledninger, dokumenterede erfaringer og selvstændige udviklingskoncepter med faglig værdi for andre.
 
 ## Arbejdsmetoder
 
-- [IP & Document Management](ip-and-document-management/README.md) – en praktisk tilgang til intellektuelle værdier, dokumentstyring og kontinuerlig udvikling (v0.1).
+- [IP & Document Management](methods/ip-and-document-management.md) – generel metode for intellektuelle værdier, dokumentstyring, AI-bedømmelse og bevaring (v0.2).
 
-## Projekter
+## Tekniske vejledninger
 
-- [Folketing-spillet](projects/folketing-spillet/README.md) – koncept for politikermatch, blindmatch og politisk strategi med offentlige folketingsdata.
+- [OnePlus 6 – trådløst administreret Android-testtelefon](technical-guides/oneplus-6-android.md) – historisk laboratorieprocedure med forudsætninger, risici, funktionstest og kendte begrænsninger. Ikke en vejledning til den senere Linux-installation.
 
-## Status
+## Erfaringsstudier
 
-Igangværende selvstændigt lærings- og konceptudviklingsprojekt (2026–). Der er ikke tale om et færdigt system. Denne offentlige portfolio beskriver arbejdsmetoder, kompetencer, post-it noter osv.
+- [OnePlus 6 – Mobian](case-studies/oneplus-6-mobian.md) – daterede Linux-opstarts- og hardwareforsøg; vedvarende stabilitet og aktuel fjernadgang ikke kvalificeret i den offentlige dokumentation.
+- [Buildmiljø – reproducerbar softwareudvikling](case-studies/build-environment.md) – dokumenteret etablering af et Linux-baseret miljø og grundlæggende SSH-adgang; fuld buildkvalifikation udestår ved den beskrevne milepæl.
 
-Intern dokumentation og tekniske udviklingsdetaljer offentliggøres ikke.
+## Tekniske designs
+
+- [OnePlus 3T – tekniske forudsætninger for native Linux](designs/oneplus-3t-arm-compute.md) – hardwareobservationer, offentlige kernelkilder og tekniske kontrolpunkter; dateret undersøgelse, ikke aktuel driftsverifikation.
+
+## Koncepter
+
+- [Folketing-spillet](concepts/folketing-spillet/README.md) – koncept og åbne spørgsmål om anvendelse af offentlige folketingsdata.
+- [Tommelfinger Finans](concepts/tommelfinger-finans/README.md) – dokumenteret kilde- og beregningsgrundlag for pension og livsforsikring; ikke en kvalificeret softwareleverance.
+
+## Om dokumentationen
+
+Der skelnes mellem forslag, observationer, gennemførte forsøg og verificerede resultater. Negative resultater og kendte begrænsninger bevares. Dokumenternes daterede status er ikke et løfte om aktuel drift.
+
+Faglige spørgsmål, kritik, erfaringer og forbedringsforslag er velkomne.
