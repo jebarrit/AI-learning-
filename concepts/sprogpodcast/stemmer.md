@@ -1,6 +1,6 @@
 # Sprogpodcast – naturlige stemmer
 
-**Status:** Forberedende undersøgelse, 18. december 2026. Ingen stemmetjeneste eller stemme er valgt, og ingen lydprøver er endnu testet.
+**Status:** Forberedende undersøgelse, 18. december 2026. En kort dansk lydprøve er genereret med AI Voice Generator, men dens kvalitet er ikke valideret. Tjenesten er fravalgt på kapacitet. Ingen endelig stemmeløsning er valgt.
 
 ## Formål og afgrænsning
 
@@ -10,6 +10,7 @@ Der skal ikke udvikles et program, en selvstændig stemmemotor, en systemarkitek
 
 ## Faste krav
 
+- Produktionsomfang: 100 timers podcastlyd. En stemmeløsning skal være praktisk anvendelig i denne størrelsesorden, ikke blot til få minutters demonstration.
 - Ingen økonomisk omkostning: ingen ekstra betaling for talesyntese, abonnement, API-forbrug eller drift. Gratis kvoter skal vurderes i forhold til det reelle produktionsbehov; en løsning med risiko for automatisk betaling opfylder ikke kravet uden afklaring.
 - Ingen løbende manuel drift. Brug af stemmerne skal kunne indgå i den eksisterende produktion uden gentagne manuelle trin, betalingssituationer eller vedligeholdelse fra brugerens side. Det er ikke tilstrækkeligt blot at identificere et gratis værktøj med en manuel webgrænseflade.
 - Ingen egen softwareudvikling. Undersøg eksisterende værktøjer og funktioner, ikke udvikling af nye tekniske systemer.
@@ -28,11 +29,21 @@ En mulighed er først kvalificeret, når både lydkvalitet, anvendelsesrettighed
 
 | Mulighed | Dokumenteret forhold | Åbent spørgsmål |
 | --- | --- | --- |
-| [ElevenLabs](https://elevenlabs.io/pricing) | Gratis plan til talesyntese med begrænset månedligt forbrug. Den gratis plan er til privat, ikke-kommerciel brug og kræver kreditering ifølge [tjenestens vejledning](https://elevenlabs.io/text-to-speech). | Rækker kvoten til podcastens omfang, og kan en eksisterende produktionsfunktion benytte tjenesten uden manual drift eller ekstra betaling? |
+| [ElevenLabs](https://elevenlabs.io/pricing) | Gratis plan til talesyntese med begrænset månedligt forbrug. Den gratis plan er til privat, ikke-kommerciel brug og kræver kreditering ifølge [tjenestens vejledning](https://elevenlabs.io/text-to-speech). | Den begrænsede kvote gør tjenesten uegnet til 100 timers tale inden for en almindelig produktionsperiode. |
 | [Google Audio Overviews](https://support.google.com/gemininotebook/answer/16212820) | Kan generere samtaler og lydoversigter fra kildemateriale. | Kan den nødvendige kontrol over manuskript, stemmevalg og sproglig korrekthed opnås? Det er ikke dokumenteret, at metoden kan gengive et færdigt manuskript ordret eller indgå automatisk i produktionen. |
 | [Google Cloud Text-to-Speech](https://cloud.google.com/text-to-speech/pricing) | Udvalgte stemmer har gratis forbrugskvoter, men tjenesten kræver aktivering af fakturering og kan opkræve betaling ved overskridelse. | Ikke kvalificeret under kravet om nul ekstra omkostninger. |
 
-Tabellen er en foreløbig kildebaseret kortlægning, ikke en anbefaling eller en gennemført test. Ingen af mulighederne er verificeret som en løsning, der opfylder samtlige krav.
+Tabellen er en foreløbig kildebaseret kortlægning. Ingen af mulighederne er verificeret som en løsning, der opfylder samtlige krav.
+
+## Kapacitetsafklaring: 100 timer
+
+[AI Voice Generator / AI Doc Maker](https://www.aidocmaker.com/pricing) blev afprøvet med en kort dansk tekst. Selve genereringen fungerede. Leverandørens gratis plan angiver 30.000 tegn eller cirka 30 minutters lyd pr. måned. Hvis alle 100 timers tale skal genereres, svarer det til cirka 200 månedskvoter. Tjenesten er derfor fravalgt; der er ikke tegnet et betalt abonnement.
+
+### Næste kandidat
+
+[Piper](https://github.com/OHF-Voice/piper1-gpl) er en eksisterende open source-talesyntesemotor, der kan afvikles lokalt og generere lydfiler uden en betalt talesyntesetjeneste eller en egenudviklet applikation. Den eksisterende [kommandolinjefunktion](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md) kan bruges direkte i en produktion. Der findes blandt andet en [dansk stemmemodel](https://huggingface.co/rhasspy/piper-voices/blob/main/da/da_DK/talesyntese/medium/MODEL_CARD).
+
+Piper er ikke afprøvet i denne undersøgelse; den konkrete naturlighed, relevante sprog, beregningstid, eksisterende afviklingskapacitet og adgang til automatisk generering skal verificeres. Ingen forbrugsbetaling betyder ikke, at hardware og strøm nødvendigvis er omkostningsfri. Der må ikke etableres en betalt infrastruktur.
 
 ## Leverance til podcastproduktionen
 
@@ -43,4 +54,4 @@ Tabellen er en foreløbig kildebaseret kortlægning, ikke en anbefaling eller en
 
 ## Uafklaret
 
-De konkrete sprog, stemmeroller, antal stemmer, forventede lydmængder og podcastens eksisterende produktionsmetode er ikke fastlagt i denne undersøgelse. De oplysninger danner grundlag for den endelige stemmetest og vurdering af produktionsmetoden. Der er ikke bestilt tjenester, oprettet konti eller implementeret software.
+Det samlede podcastomfang er fastlagt til 100 timer. De konkrete sprog, stemmeroller, antal stemmer, andelen af genereret tale og podcastens eksisterende produktionsmetode er ikke fastlagt i denne undersøgelse. De oplysninger danner grundlag for den endelige stemmetest og vurdering af produktionsmetoden. Der er ikke bestilt betalte tjenester eller implementeret software.
