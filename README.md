@@ -26,6 +26,8 @@ At undersøge, hvordan teknologi kan anvendes til at løse problemer, udnytte ek
 - [Folketing-spillet](concepts/folketing-spillet/README.md) – koncept og åbne spørgsmål om anvendelse af offentlige folketingsdata.
 - [Tommelfinger Finans](concepts/tommelfinger-finans/README.md) – dokumenteret kilde- og beregningsgrundlag for pension og livsforsikring; ikke en kvalificeret softwareleverance.
 
+- [Sprogpodcast – naturlige stemmer](concepts/sprogpodcast/stemmer.md) – afgrænsning, krav og foreløbig undersøgelse af eksisterende stemmeteknologier som produktionselement; ikke en kvalificeret løsning.
+
 ## Om dokumentationen
 
 Der skelnes mellem forslag, observationer, gennemførte forsøg og verificerede resultater. Negative resultater og kendte begrænsninger bevares. Dokumenternes daterede status er ikke et løfte om aktuel drift.
